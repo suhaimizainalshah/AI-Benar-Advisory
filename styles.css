@@ -293,3 +293,18 @@ details p { padding: 0 0 1.2rem; color: var(--muted); max-width: 66ch; }
 
 /* the privacy page's link back to the Advisory front page, now that the logo leads to the AI Benar home */
 .head-link{margin-left:auto;margin-right:1rem;font-weight:600;display:inline-block;min-height:32px;line-height:32px}
+
+/* 28 November 2026: three sourced facts under the introduction, and "Who I help" */
+.facts-strip { padding: 2rem 0 2.5rem; }
+.keyfacts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.keyfacts li { border-top: 3px solid var(--brass); padding-top: .9rem; display: grid; gap: .35rem; align-content: start; }
+.keyfacts b { font: 700 clamp(1.7rem, 3.4vw, 2.3rem)/1.05 var(--serif); color: var(--ink); letter-spacing: -.01em; }
+.keyfacts b span { font-size: .55em; color: var(--muted); font-weight: 600; }
+.keyfacts p { margin: 0; color: var(--muted); }
+.keyfacts a { font-size: .85rem; color: var(--ledger); }
+.who { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.who li { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--ledger); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
+.who h3 { margin: 0 0 .35rem; font-family: var(--serif); font-size: 1.15rem; }
+.who p { margin: 0; color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 760px) { .keyfacts, .who { grid-template-columns: 1fr; } }
