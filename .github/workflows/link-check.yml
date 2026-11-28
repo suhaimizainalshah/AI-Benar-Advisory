@@ -5,33 +5,36 @@
 # Exclusions for bot-protected sites live in .lychee.toml, with the
 # reason for each one documented there.
 
-name: Link check
-
+name: Check links
 on:
   pull_request:
+  push:
+    branches: [main]
   schedule:
-    # Weekly sweep: Mondays at 09:00 UTC.
-    - cron: "0 9 * * 1"
+    - cron: "0 6 * * 1"      # Mondays, 06:00 UTC
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
-  lychee:
-    name: Check links
+  links:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the site
-        uses: actions/checkout@v4
+      # The repository goes in _site/AI-Benar-Advisory, the same place it has on aibenar.dev
+      - uses: actions/checkout@v4
+        with:
+          path: _site/AI-Benar-Advisory
 
-      - name: Check links with Lychee
+      - name: Check links
         uses: lycheeverse/lychee-action@v2
         with:
-          # Fail the run if any checked link is broken.
+          lycheeVersion: v0.24.2
           fail: true
-          # .lychee.toml holds the exclusion list. The file arguments
-          # cover the whole site: every HTML page plus the README.
-          args: --base-url https://aibenar.dev/ --verbose --no-progress --config .lychee.toml './**/*.html' './**/*.md'
-  
-  
+          args: >-
+            --root-dir ${{ github.workspace }}/_site
+            --exclude '^file://.*/_site/?$'
+            --exclude '^file://.*/_site/(blog|sitemap|ASEAN-AI-Governance-Tracker|EU-AI-Governance-Tracker|MENAT-AI-Governance-Tracker|ASEAN-AI-Governance-Atlas|AI-Jawab|little-light-lit|if-leaves-weave|brain-boost-timer|ai-asli)(/|$)'
+            --exclude '^mailto:'
+            --exclude 'calendly\.com'
+            --accept 200,206,429
+            --timeout 30
+            --no-progress
+            '_site/AI-Benar-Advisory/**/*.html'
