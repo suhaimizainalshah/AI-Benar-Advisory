@@ -14,6 +14,9 @@ on:
     - cron: "0 6 * * 1"      # Mondays, 06:00 UTC
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   links:
     runs-on: ubuntu-latest
@@ -29,6 +32,7 @@ jobs:
           lycheeVersion: v0.24.2
           fail: true
           args: >-
+            --config _site/AI-Benar-Advisory/.lychee.toml
             --root-dir ${{ github.workspace }}/_site
             --exclude '^file://.*/_site/?$'
             --exclude '^file://.*/_site/(blog|sitemap|ASEAN-AI-Governance-Tracker|EU-AI-Governance-Tracker|MENAT-AI-Governance-Tracker|ASEAN-AI-Governance-Atlas|AI-Jawab|little-light-lit|if-leaves-weave|brain-boost-timer|ai-asli)(/|$)'
@@ -38,3 +42,4 @@ jobs:
             --timeout 30
             --no-progress
             '_site/AI-Benar-Advisory/**/*.html'
+            '_site/AI-Benar-Advisory/**/*.md'
