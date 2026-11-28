@@ -25,6 +25,11 @@ exclude = [
   # "Book a free call"); check it by hand if it ever changes.
   'https://calendly\.com/.*',
 
+  # EUR-Lex (the EU's official law website) answers automated checkers with "202 Accepted"
+  # instead of the page; people in a browser get the page normally. The links are correct.
+  # (The workflow also accepts 202, so this is a belt-and-braces note.)
+  "eur-lex\\.europa\\.eu",
+  
   # LinkedIn returns HTTP 999 to automated requests (verified with
   # lychee 0.24.2, 23 Nov 2026). Not currently linked from the site;
   # excluded pre-emptively so a future LinkedIn link does not break
