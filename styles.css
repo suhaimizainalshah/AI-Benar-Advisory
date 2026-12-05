@@ -313,3 +313,21 @@ details p { padding: 0 0 1.2rem; color: var(--muted); max-width: 66ch; }
 .portrait { max-width: 340px; margin-inline: auto; }
 .portrait img { aspect-ratio: 1; object-fit: cover; border-radius: 50%; padding: 6px; background: var(--paper); border: 2px solid var(--brass); box-shadow: none; }
 @media (max-width: 760px) { .portrait { max-width: 260px; } }
+
+/* 5 December 2026: design-laws pass — region chips, featured tool, trio top border, past deadlines, footer call to action */
+/* Hero coverage as region chips: each region is one common region (law 9), scannable at a glance (laws 6, 18). */
+.coverage .chip { display: inline-block; padding: .35rem .85rem; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); font-weight: 600; }
+/* The AI Benar tool leads to paid work, so it gets the featured treatment of the featured price card: a stronger border, a gold bar and a "Start here" tag (laws 3, 7, 17). */
+.tool.featured { border: 2px solid var(--ledger); border-radius: var(--radius); padding: 1rem 1.1rem 1rem 1.3rem; box-shadow: inset 4px 0 0 var(--brass); }
+/* "Who I help": the same top-border treatment as the home page trio — a 3px gold rule, no box (law 11). */
+.who li { background: transparent; border: 0; border-top: 3px solid var(--brass); border-radius: 0; padding: .9rem 0 0; }
+/* Deadlines: past items collapse under "Already in force"; the 2 Dec 2027 high-risk date keeps the brass highlight (laws 3, 8, 15). */
+.past-deadlines { margin-bottom: 1.6rem; }
+details.past-deadlines summary { font-family: var(--sans); font-size: 1rem; font-weight: 600; padding: .6rem 2rem .6rem 0; }
+.past-deadlines .timeline { margin-top: .8rem; }
+.timeline li.key-date { border-top-color: var(--brass); }
+.timeline li.key-date::before { background: var(--brass); border-color: var(--brass); }
+/* Footer: the booking call is the last thing on the page, and the high point to end on (laws 7, 20). */
+.foot-cta { margin-bottom: 1.4rem; }
+/* Steps: with step 2 now carrying the after-engagement and crosswalk text, keep each step's content packed at the top instead of stretched (law 6). */
+.steps li { align-content: start; }

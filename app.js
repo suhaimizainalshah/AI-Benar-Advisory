@@ -163,6 +163,21 @@
     const T = k => (STR[lang][k] !== undefined && STR[lang][k] !== "" ? STR[lang][k] : STR.en[k]), N = o => o[lang] || o.en;
     const body = $("#qBody"), foot = $("#qFoot"), next = $("#qNext"), back = $("#qBack"), hint = $("#qHint"), result = $("#result"), steps = [...form.querySelectorAll(".q-steps li")];
     const st = { step: 1, where: new Set(), use: new Set(), sector: "other" };
+    /* Persist answers in this browser only, so a visitor who leaves mid-check resumes where they left off.
+       localStorage never leaves the device, so "Nothing you choose leaves your browser" still holds.
+       Saved answers are validated against the known codes, and "Start again" clears the saved state. */
+    const CHECK_KEY = "aibenar-check";
+    const KNOWN_WHERE = PLACES.flatMap(g => g.items.map(([k]) => k));
+    const KNOWN_USE = USES.map(([k]) => k);
+    function saveCheck() { try { localStorage.setItem(CHECK_KEY, JSON.stringify({ step: st.step, where: [...st.where], use: [...st.use], sector: st.sector, done: !!st.done })); } catch {} }
+    function loadCheck() { try { const raw = localStorage.getItem(CHECK_KEY); if (!raw) return false; const s = JSON.parse(raw); if (!s || typeof s !== "object") return false;
+      if (Array.isArray(s.where)) st.where = new Set(s.where.filter(k => KNOWN_WHERE.includes(k)));
+      if (Array.isArray(s.use)) st.use = new Set(s.use.filter(k => KNOWN_USE.includes(k)));
+      if (SECTORS.some(([k]) => k === s.sector)) st.sector = s.sector;
+      if ([1, 2, 3].includes(s.step)) st.step = s.step;
+      return s.done === true && st.where.size > 0; } catch { return false; } }
+    function clearCheck() { try { localStorage.removeItem(CHECK_KEY); } catch {} }
+    const restoredDone = loadCheck();
     const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const applyLang = () => {
       form.lang = lang; form.dir = LANGS[lang].dir || "ltr";
@@ -188,17 +203,17 @@
       if (focus) body.querySelector("legend")?.focus({ preventScroll: true });
     }
     body.addEventListener("change", e => { const i = e.target; if (i.name === "where") { i.checked ? st.where.add(i.value) : st.where.delete(i.value); body.querySelector(".q-count").textContent = st.where.size ? (STR[lang].chosen || STR.en.chosen)(st.where.size) : ""; const gi = PLACES.findIndex(g => g.items.some(([k]) => k === i.value)), b = body.querySelector(`[data-all="${gi}"]`); if (b) b.textContent = PLACES[gi].items.every(([k]) => st.where.has(k)) ? T("none") : T("all"); }
-      if (i.name === "use") i.checked ? st.use.add(i.value) : st.use.delete(i.value); if (i.name === "sector") st.sector = i.value; hint.textContent = ""; });
-    body.addEventListener("click", e => { const b = e.target.closest("[data-all]"); if (!b) return; const g = PLACES[+b.dataset.all], all = g.items.every(([k]) => st.where.has(k)); g.items.forEach(([k]) => all ? st.where.delete(k) : st.where.add(k)); render(false); body.querySelector(`[data-all="${b.dataset.all}"]`)?.focus(); });
-    back.onclick = () => { if (st.step > 1) { st.step--; render(); } };
+      if (i.name === "use") i.checked ? st.use.add(i.value) : st.use.delete(i.value); if (i.name === "sector") st.sector = i.value; hint.textContent = ""; saveCheck(); });
+    body.addEventListener("click", e => { const b = e.target.closest("[data-all]"); if (!b) return; const g = PLACES[+b.dataset.all], all = g.items.every(([k]) => st.where.has(k)); g.items.forEach(([k]) => all ? st.where.delete(k) : st.where.add(k)); render(false); body.querySelector(`[data-all="${b.dataset.all}"]`)?.focus(); saveCheck(); });
+    back.onclick = () => { if (st.step > 1) { st.step--; render(); saveCheck(); } };
     form.addEventListener("submit", e => { e.preventDefault();
       if (st.step === 1 && !st.where.size) { hint.textContent = T("needPlace"); return; }
       if (st.step === 2 && !st.use.size) { hint.textContent = T("needUse"); return; }
-      if (st.step < 3) { st.step++; render(); return; }
+      if (st.step < 3) { st.step++; render(); saveCheck(); return; }
       showResults(); count("check_done"); });
 
-    function showResults() {
-      st.done = true; const a = { where: Object.fromEntries([...st.where].map(w => [w, true])), use: Object.fromEntries([...st.use].map(u => [u, true])), sector: st.sector, any: true };
+    function showResults(scroll = true) {
+      st.done = true; saveCheck(); const a = { where: Object.fromEntries([...st.where].map(w => [w, true])), use: Object.fromEntries([...st.use].map(u => [u, true])), sector: st.sector, any: true };
       const val = v => typeof v === "function" ? v(a) : v, ORDER = { now: 0, coming: 1, check: 2, guide: 3 };
       const hits = RULES.filter(r => a.where[r.place] && r.when(a)), counts = { now: 0, coming: 0, check: 0, guide: 0 }; hits.forEach(r => counts[r.s]++);
       const placeName = k => { for (const g of PLACES) for (const [c, n] of g.items) if (c === k) return N(n); return k; };
@@ -211,10 +226,10 @@
         <p class="fine">${esc(T("email"))} <a href="mailto:suhaimizainalshah@gmail.com?subject=${encodeURIComponent("AI rules check: please send a written summary")}&body=${mail}" data-track="check_email">${esc(T("emailLink"))}</a> ${esc(T("emailEnd"))}</p>
         <p class="fine">${esc(T("fine"))} ${esc(REVIEWED[lang] || REVIEWED.en)}.</p>`;
       body.hidden = true; foot.hidden = true; result.hidden = false; steps.forEach(li => { li.classList.remove("on"); li.classList.add("done"); li.removeAttribute("aria-current"); });
-      $("#qEdit").onclick = () => { st.step = 1; render(); }; $("#qRestart").onclick = () => { st.where.clear(); st.use.clear(); st.sector = "other"; st.step = 1; render(); };
-      result.focus({ preventScroll: true }); result.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+      $("#qEdit").onclick = () => { st.step = 1; render(); saveCheck(); }; $("#qRestart").onclick = () => { clearCheck(); st.where.clear(); st.use.clear(); st.sector = "other"; st.step = 1; render(); };
+      result.focus({ preventScroll: true }); if (scroll) result.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
     }
-    applyLang(); render(false);
+    applyLang(); restoredDone ? showResults(false) : render(false);
   }
 
   /* ---------- 4. anonymous counts (no cookies, no personal data) ---------- */
