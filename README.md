@@ -76,3 +76,11 @@ addresses (`/ASEAN-AI-Governance-Tracker/`), which work anywhere under aibenar.d
 the copy here was ignored. The site map for search engines (`aibenar.dev/sitemap.xml`) and for people (`aibenar.dev/sitemap/`) list this site's
 pages; add any new page to the `PAGES` list in the home repository's `build.py`. The blog is on the home site, at `aibenar.dev/blog/`, linked from
 this site's menu and footer.
+
+## Licence
+
+The code in this repository is released under the MIT Licence; see [LICENSE](LICENSE). The site text is the author's own words.
+
+## Credits
+
+The bundled fonts in `fonts/` are licensed under the SIL Open Font License 1.1: Source Serif 4 (Adobe) and Public Sans (USWDS). See [fonts/LICENSE.txt](fonts/LICENSE.txt).
