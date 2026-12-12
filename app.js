@@ -264,13 +264,32 @@
   /* ---------- 5. binary field ----------
      Hero: a faint field of 0s and 1s settles within about a second, a quiet texture behind the page.
      Contact band: when it scrolls into view, the digits settle into a brass section sign (§), once.
+     12 December 2026: the hero's digits are no longer random. Read left to right, eight at a time, they spell today's countdown
+     to the next deadline on this page's timeline, in binary (ASCII). It is worked out on the visitor's device from the dates
+     already on the page, and the footer's "What the 1s and 0s say" reveals it.
      Respects reduced motion, redraws on resize, and stops completely when finished. */
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function countdown() {
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const next = [...document.querySelectorAll("#deadlines time[datetime]")]
+      .map(t => ({ when: new Date(t.getAttribute("datetime") + "T00:00:00"), where: (t.parentElement.querySelector("b")?.textContent || "").trim() }))
+      .filter(d => d.when > today).sort((a, b) => a.when - b.when)[0];
+    if (!next) return "TRUE TO THE RULES. RIGHT FOR YOUR USERS. ";
+    const days = Math.round((next.when - today) / 86400000);
+    return `${days} DAY${days === 1 ? "" : "S"} TO THE NEXT AI DEADLINE: ${next.where.toUpperCase()}. `;
+  }
+  const message = countdown().normalize("NFKD").replace(/[^\x20-\x7e]/g, "");
+  const binary = [...message].map(ch => ch.charCodeAt(0).toString(2).padStart(8, "0")).join("");
+  const egg = document.getElementById("bits-msg"), eggBits = document.getElementById("bits-raw");
+  if (egg) egg.textContent = message.trim().replace(/\.$/, "");          // the sentence around it supplies the full stop
+  if (eggBits) eggBits.textContent = binary.slice(0, 8 * 12).replace(/(.{8})/g, "$1 ").trim() + " …";
   function bits(canvas) {
     const host = canvas.parentElement, ctx = canvas.getContext("2d"), css = getComputedStyle(document.documentElement);
     const closing = canvas.dataset.bits === "still";
-    const base = closing ? css.getPropertyValue("--ledger-ink").trim() : css.getPropertyValue("--ledger").trim();
-    const glyphColour = matchMedia("(prefers-color-scheme: dark)").matches ? css.getPropertyValue("--ledger-ink").trim() : css.getPropertyValue("--brass").trim();
+    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    // the contact band is ledger green in light mode and deep green in dark mode, so its digits are light ink or mint
+    const base = closing ? (dark ? css.getPropertyValue("--ledger").trim() : css.getPropertyValue("--ledger-ink").trim()) : css.getPropertyValue("--ledger").trim();
+    const glyphColour = css.getPropertyValue("--brass").trim();
     const CELL = 18; let cells = [], W = 0, H = 0, raf = 0, start = 0, done = false, played = false;
     function layout() {
       const r = host.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); W = Math.ceil(r.width); H = Math.ceil(r.height);
@@ -278,13 +297,14 @@
       let data = null;
       if (closing && W > 760) { // the § only where there is room beside the text
         const m = document.createElement("canvas"), mc = m.getContext("2d"); m.width = W; m.height = H;
-        mc.font = `700 ${Math.min(H * 1.15, W * .3)}px "Source Serif 4", Georgia, serif`; mc.textAlign = "center"; mc.textBaseline = "middle";
+        mc.font = `700 ${Math.min(H * 1.15, W * .3)}px Fraunces, Georgia, serif`; mc.textAlign = "center"; mc.textBaseline = "middle";
         mc.fillText("§", W * .88, H * .52); data = mc.getImageData(0, 0, W, H).data;
       }
-      cells = [];
+      cells = []; let n = 0;
       for (let y = CELL / 2; y < H; y += CELL) for (let x = CELL / 2; x < W; x += CELL) {
         const inGlyph = data ? data[((y | 0) * W + (x | 0)) * 4 + 3] > 128 : false;
-        cells.push({ x, y, inGlyph, ch: Math.random() < .5 ? "0" : "1", settle: (closing ? 300 : 150) + Math.random() * (closing ? 1300 : 700) + (inGlyph ? 300 : 0) });
+        const final = closing ? null : binary[n++ % binary.length];          // the hero spells the message, row by row
+        cells.push({ x, y, inGlyph, final, ch: Math.random() < .5 ? "0" : "1", settle: (closing ? 300 : 150) + Math.random() * (closing ? 1300 : 700) + (inGlyph ? 300 : 0) });
       }
     }
     function draw(t) {
@@ -295,7 +315,7 @@
         if (!settled) { moving = true; if (Math.random() < .3) c.ch = Math.random() < .5 ? "0" : "1"; }
         const k = done ? 1 : Math.min(1, t / c.settle);
         ctx.globalAlpha = c.inGlyph ? .12 + .7 * k : (closing ? .08 : .06);
-        ctx.fillStyle = c.inGlyph && settled ? glyphColour : base; ctx.fillText(c.ch, c.x, c.y);
+        ctx.fillStyle = c.inGlyph && settled ? glyphColour : base; ctx.fillText(settled && c.final ? c.final : c.ch, c.x, c.y);
       }
       ctx.globalAlpha = 1; return moving;
     }

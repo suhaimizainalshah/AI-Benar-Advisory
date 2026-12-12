@@ -1,7 +1,8 @@
 /* AI Benar Advisory: civic ledger design.
    Tokens first, then layout, then components. No frameworks, no external requests. */
-@font-face { font-family: "Source Serif 4"; src: url(fonts/source-serif-4-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Source Serif 4"; src: url(fonts/source-serif-4-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+/* 12 December 2026: Fraunces for headings, the same face as the AI Benar home page (variable weight 400 to 700, latin subset) */
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces-latin.woff2) format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url(fonts/fraunces-latin-italic.woff2) format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
 @font-face { font-family: "Public Sans"; src: url(fonts/public-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Public Sans"; src: url(fonts/public-sans-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Public Sans"; src: url(fonts/public-sans-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
@@ -9,7 +10,7 @@
 :root {
   --paper: #f7f8f6; --surface: #ffffff; --band: #eef1ee; --ink: #15231f; --muted: #52615b; --line: #dbe2dd;
   --ledger: #1b5e4f; --ledger-ink: #ffffff; --brass: #c9a227; --brass-soft: #f3ead0; --focus: #c9a227;
-  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --serif: "Fraunces", Charter, "Bitstream Charter", Cambria, Georgia, serif;
   --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --step-0: 1.0625rem; --step-1: 1.25rem; --step-2: 1.6rem; --step-3: clamp(2.1rem, 4.2vw, 3.3rem);
   --radius: 14px; --wrap: 1120px;
@@ -331,3 +332,30 @@ details.past-deadlines summary { font-family: var(--sans); font-size: 1rem; font
 .foot-cta { margin-bottom: 1.4rem; }
 /* Steps: with step 2 now carrying the after-engagement and crosswalk text, keep each step's content packed at the top instead of stretched (law 6). */
 .steps li { align-content: start; }
+
+
+/* 12 December 2026: design refinement, shared with the AI Benar home page.
+   No coloured bars down one side, no hard offset shadows; the gold dot of be·nar links the two sites. */
+/* Hero outcomes: a gold dot instead of a square with an offset shadow */
+.outcomes li::before { width: .55rem; height: .55rem; top: .62em; left: .15rem; border-radius: 50%; background: var(--brass); box-shadow: none; }
+/* About facts: a gold rule along the top, like "Who I help", instead of a bar down the side */
+.facts { border-left: 0; padding-left: 0; padding-top: 1.1rem; border-top: 3px solid var(--brass); }
+/* Featured tool: the full ledger border and "Start here" tag carry it; no inset bar */
+.tool.featured { box-shadow: none; padding: 1rem 1.1rem; }
+/* Featured price: a soft brass panel instead of a bar down the side */
+.price.featured { padding: 1.5rem 1.2rem; margin-block: .6rem; border: 0; border-radius: var(--radius); background: color-mix(in srgb, var(--brass-soft) 70%, var(--surface)); }
+.price.featured::before { content: none; }
+/* Contact band in dark mode: deep ledger green with light text, instead of a bright mint block */
+@media (prefers-color-scheme: dark) {
+  .contact { background: #0f3d33; color: var(--ink); }
+  .contact h2, .contact p { color: var(--ink); }
+  .contact .fine { color: color-mix(in srgb, var(--ink) 75%, transparent); }
+  .contact .btn { background: var(--ledger); color: var(--ledger-ink); border-color: var(--ledger); }
+  .contact .btn.ghost { background: transparent; color: var(--ledger); border-color: var(--ledger); }
+}
+/* The easter egg: what the 1s and 0s behind the title say */
+details.bits-egg { margin-top: .9rem; border-top: 0; border-bottom: 0; }
+.bits-egg summary { font: 600 .92rem/1.4 var(--sans); padding: .3rem 1.6rem .3rem 0; color: var(--muted); }
+.bits-egg summary::after { top: .2rem; font-size: 1.2rem; }
+.bits-egg p { padding: .3rem 0 .6rem; font-size: .92rem; }
+.bits-egg code { font-size: .85rem; word-break: break-all; color: var(--ledger); }
