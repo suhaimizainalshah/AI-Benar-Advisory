@@ -279,7 +279,9 @@
     return `${days} DAY${days === 1 ? "" : "S"} TO THE NEXT AI DEADLINE: ${next.where.toUpperCase()}. `;
   }
   const message = countdown().normalize("NFKD").replace(/[^\x20-\x7e]/g, "");
-  const binary = [...message].map(ch => ch.charCodeAt(0).toString(2).padStart(8, "0")).join("");
+  const toBits = text => [...text].map(ch => ch.charCodeAt(0).toString(2).padStart(8, "0")).join("");
+  const binary = toBits(message);
+  const motto = toBits("BENAR: TRUE; CORRECT; RIGHT. ");          // the contact band's § is made of the brand's own definition
   const egg = document.getElementById("bits-msg"), eggBits = document.getElementById("bits-raw");
   if (egg) egg.textContent = message.trim().replace(/\.$/, "");          // the sentence around it supplies the full stop
   if (eggBits) eggBits.textContent = binary.slice(0, 8 * 12).replace(/(.{8})/g, "$1 ").trim() + " …";
@@ -297,13 +299,19 @@
       let data = null;
       if (closing && W > 760) { // the § only where there is room beside the text
         const m = document.createElement("canvas"), mc = m.getContext("2d"); m.width = W; m.height = H;
-        mc.font = `700 ${Math.min(H * 1.15, W * .3)}px Fraunces, Georgia, serif`; mc.textAlign = "center"; mc.textBaseline = "middle";
-        mc.fillText("§", W * .88, H * .52); data = mc.getImageData(0, 0, W, H).data;
+        // size the § from its measured outline, so the whole sign fits inside the band (it was drawn taller than the band and clipped)
+        mc.textAlign = "center"; mc.textBaseline = "alphabetic"; mc.font = `700 100px Fraunces, Georgia, serif`;
+        const m100 = mc.measureText("§"), tall = (m100.actualBoundingBoxAscent + m100.actualBoundingBoxDescent) || 100;
+        const size = Math.min(H * .86 * 100 / tall, W * .3); mc.font = `700 ${size}px Fraunces, Georgia, serif`;
+        const mm = mc.measureText("§"), y = H / 2 + (mm.actualBoundingBoxAscent - mm.actualBoundingBoxDescent) / 2;
+        mc.fillText("§", W * .88, y); data = mc.getImageData(0, 0, W, H).data;
       }
       cells = []; let n = 0;
       for (let y = CELL / 2; y < H; y += CELL) for (let x = CELL / 2; x < W; x += CELL) {
-        const inGlyph = data ? data[((y | 0) * W + (x | 0)) * 4 + 3] > 128 : false;
-        const final = closing ? null : binary[n++ % binary.length];          // the hero spells the message, row by row
+        // a cell belongs to the § if its centre or a point near it is inside the sign, so thin strokes still read as solid lines
+        const at = (px, py) => px >= 0 && py >= 0 && px < W && py < H && data[((py | 0) * W + (px | 0)) * 4 + 3] > 110;
+        const inGlyph = data ? [[0, 0], [6, 0], [-6, 0], [0, 6], [0, -6]].some(([dx, dy]) => at(x + dx, y + dy)) : false;
+        const final = (closing ? motto : binary)[n++ % (closing ? motto : binary).length];   // both fields spell a message, row by row
         cells.push({ x, y, inGlyph, final, ch: Math.random() < .5 ? "0" : "1", settle: (closing ? 300 : 150) + Math.random() * (closing ? 1300 : 700) + (inGlyph ? 300 : 0) });
       }
     }
