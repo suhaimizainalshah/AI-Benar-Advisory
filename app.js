@@ -269,6 +269,8 @@
      already on the page, and the footer's "What the 1s and 0s say" reveals it.
      Respects reduced motion, redraws on resize, and stops completely when finished. */
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // the § from logo.svg, and its outline box (x, y, width, height) in the logo's 128-unit grid
+  const SECTION = new Path2D("M70.6 47.6c-1.6-3-4.2-4.6-7.3-4.6-3.9 0-6.5 2.3-6.5 5.4 0 3.3 2.7 4.9 7.6 6.8 6.6 2.6 10.6 5.4 10.6 10.9 0 3.2-1.6 5.9-4.4 7.6 2 1.6 3.1 3.7 3.1 6.4 0 6.1-5.2 10.1-12.1 10.1-5.9 0-10.3-2.8-12.2-7.4l6.1-2.6c1 2.6 3.2 4.1 6 4.1 3.2 0 5.3-1.6 5.3-4.2 0-2.9-2.4-4.3-7.4-6.3-6.8-2.7-10.8-5.6-10.8-11.2 0-3.3 1.6-5.9 4.5-7.5-2-1.6-3.1-3.8-3.1-6.6 0-5.8 4.9-9.9 11.5-9.9 5.5 0 9.4 2.4 11.4 6.6zM58.3 60.9c-1.7.9-2.6 2.2-2.6 3.8 0 2.4 1.8 3.7 6 5.4 2.5 1 4.5 1.9 6 2.8 1.6-.9 2.5-2.2 2.5-3.8 0-2.5-2-3.8-6.1-5.5-2.3-.9-4.3-1.8-5.8-2.7z"), SECTION_BOX = [48.6, 38.6, 26.4, 51.6];
   function countdown() {
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const next = [...document.querySelectorAll("#deadlines time[datetime]")]
@@ -292,37 +294,42 @@
     // the contact band is ledger green in light mode and deep green in dark mode, so its digits are light ink or mint
     const base = closing ? (dark ? css.getPropertyValue("--ledger").trim() : css.getPropertyValue("--ledger-ink").trim()) : css.getPropertyValue("--ledger").trim();
     const glyphColour = css.getPropertyValue("--brass").trim();
-    const CELL = 18; let cells = [], W = 0, H = 0, raf = 0, start = 0, done = false, played = false;
+    const CELL = 18, FINE = 9; let cells = [], W = 0, H = 0, raf = 0, start = 0, done = false, played = false;
     function layout() {
       const r = host.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); W = Math.ceil(r.width); H = Math.ceil(r.height);
       canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       let data = null;
       if (closing && W > 760) { // the § only where there is room beside the text
+        // The § from the AI Benar logo (logo.svg), scaled to about 86% of the band's height and centred, so the whole sign fits
         const m = document.createElement("canvas"), mc = m.getContext("2d"); m.width = W; m.height = H;
-        // size the § from its measured outline, so the whole sign fits inside the band (it was drawn taller than the band and clipped)
-        mc.textAlign = "center"; mc.textBaseline = "alphabetic"; mc.font = `700 100px Fraunces, Georgia, serif`;
-        const m100 = mc.measureText("§"), tall = (m100.actualBoundingBoxAscent + m100.actualBoundingBoxDescent) || 100;
-        const size = Math.min(H * .86 * 100 / tall, W * .3); mc.font = `700 ${size}px Fraunces, Georgia, serif`;
-        const mm = mc.measureText("§"), y = H / 2 + (mm.actualBoundingBoxAscent - mm.actualBoundingBoxDescent) / 2;
-        mc.fillText("§", W * .88, y); data = mc.getImageData(0, 0, W, H).data;
+        const s = Math.min(H * .86 / SECTION_BOX[3], W * .3 / SECTION_BOX[2]);
+        mc.setTransform(s, 0, 0, s, W * .88 - s * (SECTION_BOX[0] + SECTION_BOX[2] / 2), H / 2 - s * (SECTION_BOX[1] + SECTION_BOX[3] / 2));
+        mc.fill(SECTION); data = mc.getImageData(0, 0, W, H).data;
       }
-      cells = []; let n = 0;
+      const inside = (px, py) => !!data && px >= 0 && py >= 0 && px < W && py < H && data[((py | 0) * W + (px | 0)) * 4 + 3] > 110;
+      cells = []; let n = 0, f = 0;
+      // the background: digits 18 px apart, stepping aside where the § sits
       for (let y = CELL / 2; y < H; y += CELL) for (let x = CELL / 2; x < W; x += CELL) {
-        // a cell belongs to the § if its centre or a point near it is inside the sign, so thin strokes still read as solid lines
-        const at = (px, py) => px >= 0 && py >= 0 && px < W && py < H && data[((py | 0) * W + (px | 0)) * 4 + 3] > 110;
-        const inGlyph = data ? [[0, 0], [6, 0], [-6, 0], [0, 6], [0, -6]].some(([dx, dy]) => at(x + dx, y + dy)) : false;
         const final = (closing ? motto : binary)[n++ % (closing ? motto : binary).length];   // both fields spell a message, row by row
-        cells.push({ x, y, inGlyph, final, ch: Math.random() < .5 ? "0" : "1", settle: (closing ? 300 : 150) + Math.random() * (closing ? 1300 : 700) + (inGlyph ? 300 : 0) });
+        const under = data ? [[0, 0], [7, 0], [-7, 0], [0, 7], [0, -7]].some(([dx, dy]) => inside(x + dx, y + dy)) : false;
+        cells.push({ x, y, inGlyph: false, hide: under, size: 11, final, ch: Math.random() < .5 ? "0" : "1", settle: (closing ? 300 : 150) + Math.random() * (closing ? 1300 : 700) });
+      }
+      // the §: smaller digits, 9 px apart, so its curves come out sharp
+      if (data) for (let y = FINE / 2; y < H; y += FINE) for (let x = W * .6; x < W; x += FINE) {
+        if (!inside(x, y)) continue;
+        cells.push({ x, y, inGlyph: true, size: 8.5, final: motto[f++ % motto.length], ch: Math.random() < .5 ? "0" : "1", settle: 600 + Math.random() * 1300 });
       }
     }
     function draw(t) {
-      ctx.clearRect(0, 0, W, H); ctx.font = `500 11px ui-monospace, "SF Mono", Menlo, Consolas, monospace`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      let moving = false;
+      ctx.clearRect(0, 0, W, H); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      let moving = false, size = 0;
       for (const c of cells) {
+        if (c.hide) continue;
+        if (c.size !== size) { size = c.size; ctx.font = `500 ${size}px ui-monospace, "SF Mono", Menlo, Consolas, monospace`; }
         const settled = done || t >= c.settle;
         if (!settled) { moving = true; if (Math.random() < .3) c.ch = Math.random() < .5 ? "0" : "1"; }
         const k = done ? 1 : Math.min(1, t / c.settle);
-        ctx.globalAlpha = c.inGlyph ? .12 + .7 * k : (closing ? .08 : .06);
+        ctx.globalAlpha = c.inGlyph ? .12 + .78 * k : (closing ? .08 : .06);
         ctx.fillStyle = c.inGlyph && settled ? glyphColour : base; ctx.fillText(settled && c.final ? c.final : c.ch, c.x, c.y);
       }
       ctx.globalAlpha = 1; return moving;
