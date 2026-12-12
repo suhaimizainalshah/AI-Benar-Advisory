@@ -25,12 +25,22 @@ table.cw{border-collapse:collapse;min-width:760px;width:100%;font-size:.95rem}
 table.cw th,table.cw td{border-bottom:1px solid #d9e3df;padding:.6rem .5rem;text-align:left;vertical-align:top}
 table.cw thead th{border-bottom:2px solid #1b5e4f}.who{color:#55625e;font-size:.88rem}.iso{color:#7a5a00}
 @media (prefers-color-scheme:dark){.notice{background:#3a2c0b;color:#f6e7c1}.g-name{fill:#cfe9df}.g-sub{fill:#b5c8c1}.gear .hub{fill:#10201b}table.cw th,table.cw td{border-bottom-color:#2c3d38}.who{color:#a9bab4}.iso{color:#e8c46c}}
+/* 12 December 2026: a faint ledger grid behind the top of the crosswalk page. It is drawn from the brand's ledger green,
+   so it matches light and dark mode, fades out before the table, and never moves. */
+.ledger-grid{position:relative;isolation:isolate}
+.ledger-grid::before{content:"";position:absolute;inset:0 0 auto 0;height:clamp(22rem,60vh,34rem);z-index:-1;pointer-events:none;
+  --gm:color-mix(in srgb,var(--ledger) 13%,transparent);--gl:color-mix(in srgb,var(--ledger) 6%,transparent);
+  background-image:linear-gradient(var(--gm) 1px,transparent 1px),linear-gradient(90deg,var(--gm) 1px,transparent 1px),
+                   linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);
+  background-size:160px 160px,160px 160px,32px 32px,32px 32px;background-position:center top;
+  -webkit-mask-image:linear-gradient(#000 0 40%,transparent);mask-image:linear-gradient(#000 0 40%,transparent)}
+@media (prefers-color-scheme:dark){.ledger-grid::before{--gm:color-mix(in srgb,var(--ledger) 14%,transparent);--gl:color-mix(in srgb,var(--ledger) 6%,transparent)}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap head-row"><a class="brand" href="/" aria-label="AI Benar home"><img src="logo.svg" alt="" width="34" height="34"><span>AI Benar <em>Advisory</em></span></a><a class="head-link" href="index.html">Advisory</a><a class="btn small" href="index.html#contact">Book a call</a></div></header>
-<main id="main"><section><div class="wrap narrow">
+<main id="main"><section class="ledger-grid"><div class="wrap narrow">
 <h1>AI Benar crosswalk (beta): the EU AI Act and the NIST AI RMF</h1>
 <p class="section-lede">Version 0.2, 6 December 2026. How the EU AI Act’s obligations for high-risk AI systems line up with the four functions of the US NIST AI Risk Management Framework. A <strong>crosswalk</strong> is a side-by-side map between two sets of rules, showing where their requirements match, where they partly overlap, and where they don’t.</p>
 <p class="notice" role="note"><strong>Not legal advice.</strong> This is a working map to help you plan, built from the official texts. Whether and how the AI Act applies to your system depends on the facts; take legal advice before relying on it.</p>
