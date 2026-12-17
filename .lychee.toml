@@ -15,6 +15,12 @@
 # HTML and Markdown.
 
 exclude = [
+  # ico.org.uk/make-a-complaint/ returned 403 to the GitHub Actions runner
+  # on the PR #30 link-check run (15 Dec 2026) while returning 200 in a
+  # browser and locally the same day: an intermittent bot wall on that
+  # path only. The ICO homepage stays checked. Checker limit, not a
+  # broken link. Re-check if it persists across runs.
+  "ico\\.org\\.uk/make-a-complaint",
   # Calendly serves an error page ("Oops, something went wrong") to
   # automated requests — verified 23 Nov 2026 with a crawler fetch of
   # https://calendly.com/suhaimizainalshah/20-minute-meeting, which
