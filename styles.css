@@ -9,7 +9,7 @@
 
 :root {
   --paper: #f7f8f6; --surface: #ffffff; --band: #eef1ee; --ink: #15231f; --muted: #52615b; --line: #dbe2dd;
-  --ledger: #1b5e4f; --ledger-ink: #ffffff; --brass: #c9a227; --brass-soft: #f3ead0; --focus: #c9a227;
+  --ledger: #1b5e4f; --ledger-ink: #ffffff; --brass: #c9a227; --brass-soft: #f3ead0; --focus: #8a6a1f;
   --serif: "Fraunces", Charter, "Bitstream Charter", Cambria, Georgia, serif;
   --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --step-0: 1.0625rem; --step-1: 1.25rem; --step-2: 1.6rem; --step-3: clamp(2.1rem, 4.2vw, 3.3rem);
@@ -18,7 +18,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root { --paper: #0f1714; --surface: #15201c; --band: #121c18; --ink: #ecf2ef; --muted: #a3b3ac; --line: #26342e;
-    --ledger: #63c3a9; --ledger-ink: #0b1511; --brass: #e2c15a; --brass-soft: #2c2816; color-scheme: dark; }
+    --ledger: #63c3a9; --ledger-ink: #0b1511; --brass: #e2c15a; --brass-soft: #2c2816; --focus: #e2c15a; color-scheme: dark; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
