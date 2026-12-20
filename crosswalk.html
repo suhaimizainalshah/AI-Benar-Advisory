@@ -6,6 +6,10 @@
 <meta name="description" content="The EU AI Act’s obligations for high-risk AI systems, mapped to the four functions of the NIST AI Risk Management Framework. Beta, dated, not legal advice.">
 <link rel="canonical" href="https://aibenar.dev/AI-Benar-Advisory/crosswalk.html">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8f6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1714">
+<script>/* Apply a saved theme choice before first paint; otherwise the system setting decides. Same key as aibenar.dev, so the choice carries across both sites. */
+try{var t=localStorage.getItem("aibenar-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="stylesheet" href="styles.css">
 <style>
 .notice{border:2px solid #b07a00;background:#fff6df;color:#3d2a00;border-radius:12px;padding:.8rem 1rem;margin:1.25rem 0}
@@ -24,7 +28,8 @@
 table.cw{border-collapse:collapse;min-width:760px;width:100%;font-size:.95rem}
 table.cw th,table.cw td{border-bottom:1px solid #d9e3df;padding:.6rem .5rem;text-align:left;vertical-align:top}
 table.cw thead th{border-bottom:2px solid #1b5e4f}.who{color:#55625e;font-size:.88rem}.iso{color:#7a5a00}
-@media (prefers-color-scheme:dark){.notice{background:#3a2c0b;color:#f6e7c1}.g-name{fill:#cfe9df}.g-sub{fill:#b5c8c1}.gear .hub{fill:#10201b}table.cw th,table.cw td{border-bottom-color:#2c3d38}.who{color:#a9bab4}.iso{color:#e8c46c}}
+:root[data-theme="dark"] .notice{background:#3a2c0b;color:#f6e7c1}:root[data-theme="dark"] .g-name{fill:#cfe9df}:root[data-theme="dark"] .g-sub{fill:#b5c8c1}:root[data-theme="dark"] .gear .hub{fill:#10201b}:root[data-theme="dark"] table.cw th,:root[data-theme="dark"] table.cw td{border-bottom-color:#2c3d38}:root[data-theme="dark"] .who{color:#a9bab4}:root[data-theme="dark"] .iso{color:#e8c46c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .notice{background:#3a2c0b;color:#f6e7c1}:root:not([data-theme="light"]) .g-name{fill:#cfe9df}:root:not([data-theme="light"]) .g-sub{fill:#b5c8c1}:root:not([data-theme="light"]) .gear .hub{fill:#10201b}:root:not([data-theme="light"]) table.cw th,:root:not([data-theme="light"]) table.cw td{border-bottom-color:#2c3d38}:root:not([data-theme="light"]) .who{color:#a9bab4}:root:not([data-theme="light"]) .iso{color:#e8c46c}}
 /* 12 December 2026: a faint ledger grid behind the top of the crosswalk page. It is drawn from the brand's ledger green,
    so it matches light and dark mode, fades out before the table, and never moves. */
 .ledger-grid{position:relative;isolation:isolate}
@@ -34,12 +39,35 @@ table.cw thead th{border-bottom:2px solid #1b5e4f}.who{color:#55625e;font-size:.
                    linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);
   background-size:160px 160px,160px 160px,32px 32px,32px 32px;background-position:center top;
   -webkit-mask-image:linear-gradient(#000 0 40%,transparent);mask-image:linear-gradient(#000 0 40%,transparent)}
-@media (prefers-color-scheme:dark){.ledger-grid::before{--gm:color-mix(in srgb,var(--ledger) 14%,transparent);--gl:color-mix(in srgb,var(--ledger) 6%,transparent)}}
+:root[data-theme="dark"] .ledger-grid::before{--gm:color-mix(in srgb,var(--ledger) 14%,transparent);--gl:color-mix(in srgb,var(--ledger) 6%,transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ledger-grid::before{--gm:color-mix(in srgb,var(--ledger) 14%,transparent);--gl:color-mix(in srgb,var(--ledger) 6%,transparent)}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-head"><div class="wrap head-row"><a class="brand" href="/" aria-label="AI Benar home"><img src="logo.svg" alt="" width="34" height="34"><span>AI Benar <em>Advisory</em></span></a><a class="head-link" href="index.html">Advisory</a><a class="btn small" href="index.html#contact">Book a call</a></div></header>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/" aria-label="AI Benar home"><img src="logo.svg" alt="" width="34" height="34"><span>AI Benar <em>Advisory</em></span></a>
+    <div class="head-actions">
+    <nav aria-label="Main">
+      <button class="menu" aria-expanded="false" aria-controls="nav-list">Menu</button>
+      <ul id="nav-list">
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#deadlines">Deadlines</a></li>
+        <li><a href="index.html#tools">Free tools</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="crosswalk.html" aria-current="page">Crosswalk</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a class="btn small" href="index.html#contact" data-track="nav_contact">Book a call</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.4 10.4 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.5v2.2m0 14.6v2.2M2.5 12h2.2m14.6 0h2.2M5 5l1.6 1.6m10.8 10.8L19 19M19 5l-1.6 1.6M6.6 17.4 5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    </div>
+  </div>
+</header>
 <main id="main"><section class="ledger-grid"><div class="wrap narrow">
 <h1>AI Benar crosswalk (beta): the EU AI Act and the NIST AI RMF</h1>
 <p class="section-lede">Version 0.2, 6 December 2026. How the EU AI Act’s obligations for high-risk AI systems line up with the four functions of the US NIST AI Risk Management Framework. A <strong>crosswalk</strong> is a side-by-side map between two sets of rules, showing where their requirements match, where they partly overlap, and where they don’t.</p>
@@ -87,5 +115,20 @@ table.cw thead th{border-bottom:2px solid #1b5e4f}.who{color:#55625e;font-size:.
 <script>/* Anonymous visit counting with GoatCounter: no cookies, no personal data, and nothing at all if the browser sends Do Not Track or Global Privacy Control. */
 (function () { if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl || !/^https?:$/.test(location.protocol)) return;
   var s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.setAttribute('data-goatcounter', 'https://suhaimizs.goatcounter.com/count'); document.head.appendChild(s); })();</script>
+<script>/* Theme toggle and mobile menu: the choice is stored under the same key as aibenar.dev. */
+(function () {
+  var root = document.documentElement, mq = window.matchMedia("(prefers-color-scheme: dark)");
+  function effective() { return root.dataset.theme || (mq.matches ? "dark" : "light"); }
+  var b = document.getElementById("theme-toggle");
+  function sync() { if (!b) return; var dark = effective() === "dark"; b.setAttribute("aria-pressed", dark); b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode"); }
+  if (b) b.addEventListener("click", function () { var next = effective() === "dark" ? "light" : "dark"; root.dataset.theme = next; try { localStorage.setItem("aibenar-theme", next); } catch (e) {} sync(); document.dispatchEvent(new Event("aibenar:theme")); });
+  if (mq.addEventListener) mq.addEventListener("change", sync);
+  sync();
+  var menu = document.querySelector(".menu"), list = document.getElementById("nav-list");
+  if (menu && list) {
+    menu.addEventListener("click", function () { var open = list.classList.toggle("open"); menu.setAttribute("aria-expanded", open); });
+    list.addEventListener("click", function (e) { if (e.target.closest("a") && list.classList.contains("open")) { list.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); } });
+  }
+})();</script>
 </body>
 </html>
