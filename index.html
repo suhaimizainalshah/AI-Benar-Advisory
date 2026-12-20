@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Benar Advisory: AI and data compliance for Europe, Asia (including ASEAN) and the Arab Gulf</title>
 <meta name="description" content="Independent AI and data compliance consultancy in London, for the EU and UK; South Korea, Singapore, Malaysia, Indonesia, Thailand, Vietnam and the Philippines; and Qatar, the UAE and Saudi Arabia. In English, Malay and Bahasa Indonesia. Not legal advice.">
-<meta name="theme-color" content="#1b5e4f">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8f6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1714">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="canonical" href="https://aibenar.dev/AI-Benar-Advisory/">
 <meta property="og:title" content="AI Benar Advisory">
@@ -16,6 +17,8 @@
 <link rel="preload" href="fonts/source-serif-4-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/public-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AI Benar Advisory","description":"AI and data compliance consultancy for Europe, Asia (including ASEAN) and the Arab Gulf. Services in English, Malay and Bahasa Indonesia. Not a law firm.","areaServed":["European Union","United Kingdom","South Korea","Vietnam","Singapore","Malaysia","Indonesia","Thailand","Philippines","Qatar","United Arab Emirates","Saudi Arabia"],"availableLanguage":["English","Malay","Indonesian"],"address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},"founder":{"@type":"Person","name":"Suhaimi Zainal Shah","alumniOf":"London School of Economics and Political Science","image":"assets/suhaimi-square.jpg"},"foundingDate":"2026-11","foundingLocation":{"@type":"Place","name":"London, United Kingdom"}}</script>
+<script>/* Apply a saved theme choice before first paint; otherwise the system setting decides. Same key as aibenar.dev, so the choice carries across both sites. */
+try{var t=localStorage.getItem("aibenar-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,6 +27,7 @@
 <header class="site-head">
   <div class="wrap head-row">
     <a class="brand" href="/" aria-label="AI Benar home"><img src="logo.svg" alt="" width="34" height="34"><span>AI Benar <em>Advisory</em></span></a>
+    <div class="head-actions">
     <nav aria-label="Main">
       <button class="menu" aria-expanded="false" aria-controls="nav-list">Menu</button>
       <ul id="nav-list">
@@ -36,6 +40,11 @@
         <li><a class="btn small" href="#contact" data-track="nav_contact">Book a call</a></li>
       </ul>
     </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a.6.6 0 0 0-.8-.8 10.4 10.4 0 1 0 12.4 12.4.6.6 0 0 0-.8-.8Z" fill="currentColor"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.5v2.2m0 14.6v2.2M2.5 12h2.2m14.6 0h2.2M5 5l1.6 1.6m10.8 10.8L19 19M19 5l-1.6 1.6M6.6 17.4 5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    </div>
   </div>
 </header>
 
@@ -58,7 +67,7 @@
           <a class="btn ghost" href="#services">See services and prices</a>
         </div>
         <p class="trust">Founded by an LSE MSc graduate working on AI governance. Fixed prices from £350. Services in English, Malay and Bahasa Indonesia.</p>
-        <p class="trust proof">Want the proof first? <a href="https://aibenar.dev/portfolio/">See the AI Governance Portfolio</a>: live trackers, tools and governance work you can check.</p>
+        <p class="trust proof-line">Want the proof first? <a href="https://aibenar.dev/portfolio/">See the AI Governance Portfolio</a>: live trackers, tools and governance work you can check.</p>
       </div>
 
       <form class="check q" id="check" aria-labelledby="check-title" novalidate>
@@ -300,6 +309,22 @@
 </div>
 
 <script src="app.js" defer></script>
+<script>/* Theme toggle and mobile menu: the choice is stored under the same key as aibenar.dev. */
+(function () {
+  var root = document.documentElement, mq = window.matchMedia("(prefers-color-scheme: dark)");
+  function effective() { return root.dataset.theme || (mq.matches ? "dark" : "light"); }
+  var b = document.getElementById("theme-toggle");
+  function sync() { if (!b) return; var dark = effective() === "dark"; b.setAttribute("aria-pressed", dark); b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode"); }
+  if (b) b.addEventListener("click", function () { var next = effective() === "dark" ? "light" : "dark"; root.dataset.theme = next; try { localStorage.setItem("aibenar-theme", next); } catch (e) {} sync(); document.dispatchEvent(new Event("aibenar:theme")); });
+  if (mq.addEventListener) mq.addEventListener("change", sync);
+  sync();
+  var menu = document.querySelector(".menu"), list = document.getElementById("nav-list");
+  if (menu && list) {
+    menu.addEventListener("click", function () { var open = list.classList.toggle("open"); menu.setAttribute("aria-expanded", open); });
+    list.addEventListener("click", function (e) { if (e.target.closest("a") && list.classList.contains("open")) { list.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); } });
+  }
+})();</script>
+
 <script>/* Anonymous visit counting with GoatCounter: no cookies, no personal data, and nothing at all if the browser sends Do Not Track or Global Privacy Control. */
 (function () { if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl || !/^https?:$/.test(location.protocol)) return;
   var s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.setAttribute('data-goatcounter', 'https://suhaimizs.goatcounter.com/count'); document.head.appendChild(s); })();</script>

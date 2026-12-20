@@ -290,10 +290,16 @@
   function bits(canvas) {
     const host = canvas.parentElement, ctx = canvas.getContext("2d"), css = getComputedStyle(document.documentElement);
     const closing = canvas.dataset.bits === "still";
-    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
-    // the contact band is ledger green in light mode and deep green in dark mode, so its digits are light ink or mint
-    const base = closing ? (dark ? css.getPropertyValue("--ledger").trim() : css.getPropertyValue("--ledger-ink").trim()) : css.getPropertyValue("--ledger").trim();
-    const glyphColour = css.getPropertyValue("--brass").trim();
+    // the contact band is ledger green in light mode and deep green in dark mode, so its digits are light ink or mint.
+    // Colours are recomputed on theme change so the toggle recolours the canvas without a reload.
+    let base, glyphColour;
+    function colours() {
+      const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      const c = getComputedStyle(document.documentElement);
+      base = closing ? (dark ? c.getPropertyValue("--ledger").trim() : c.getPropertyValue("--ledger-ink").trim()) : c.getPropertyValue("--ledger").trim();
+      glyphColour = c.getPropertyValue("--brass").trim();
+    }
+    colours();
     const CELL = 18, FINE = 9; let cells = [], W = 0, H = 0, raf = 0, start = 0, done = false, played = false;
     function layout() {
       const r = host.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); W = Math.ceil(r.width); H = Math.ceil(r.height);
@@ -342,6 +348,7 @@
       else play();
     }
     let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { cancelAnimationFrame(raf); done = true; played = true; layout(); draw(0); }, 150); });
+    document.addEventListener("aibenar:theme", () => { colours(); cancelAnimationFrame(raf); done = true; played = true; draw(0); });
     (document.fonts?.ready || Promise.resolve()).then(init);
   }
   $$("canvas.bits").forEach(bits);
