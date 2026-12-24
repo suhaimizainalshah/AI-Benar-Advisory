@@ -7,12 +7,12 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>AI Hakikat: EU AI Act Article 50 labelling helper | AI Benar</title>
+<title>AI Hakikat: EU AI Act Article 50 label maker | AI Benar</title>
 <meta name="description" content="Answer five questions to get the right EU AI Act Article 50 label for your chatbot or AI content, the machine-readable marking to embed, and an audit record."/>
-<meta property="og:title" content="AI Hakikat: EU AI Act Article 50 labelling helper | AI Benar"/>
+<meta property="og:title" content="AI Hakikat: EU AI Act Article 50 label maker | AI Benar"/>
 <meta property="og:description" content="Answer five questions to get the right EU AI Act Article 50 label for your chatbot or AI content, the machine-readable marking to embed, and an audit record."/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="AI Hakikat: EU AI Act Article 50 labelling helper | AI Benar"/>
+<meta name="twitter:title" content="AI Hakikat: EU AI Act Article 50 label maker | AI Benar"/>
 <meta name="twitter:description" content="Answer five questions to get the right EU AI Act Article 50 label for your chatbot or AI content, the machine-readable marking to embed, and an audit record."/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://aibenar.dev/AI-Benar-Advisory/tools/article-50-labelling-helper.html"/>
@@ -112,13 +112,16 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px}
 
 /* Dark mode: the teal is brighter there, so text on teal turns dark to keep at least 4.5:1 contrast */
 @media (prefers-color-scheme: dark){.opt[aria-pressed="true"],.btn,.rec,.step::before,.to-top:hover{color:#06201b}.rec a{color:#06201b}}
+#extraText,#extraMedia,#extraArt{margin-top:16px}
+.field{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid var(--muted);border-radius:10px;background:var(--surface);color:inherit;font:inherit}
 </style>
 </head>
 <body id="top">
 <div class="sitebar"><div class="wrap"><a class="brand" href="/" aria-label="AI Benar home"><img src="../logo.svg" alt="" width="28" height="28">AI Benar <em>Advisory</em></a><span class="spacer"></span><a class="home" href="/">AI Benar home</a><a class="home" href="../">Advisory</a><a class="call" href="../#contact">Book a free call</a></div></div>
 <header class="hero"><div class="wrap">
 <div class="hero-title"><img src="../assets/ai-hakikat-logo.svg" class="tool-logo" alt="AI Hakikat logo: cream label tag marked 50 on burgundy" width="72" height="72"><h1>AI Hakikat</h1></div>
-<p class="lede">Answer up to five short questions about a piece of content and get the right EU AI Act Article 50 action: the disclosure wording to publish, the machine-readable marking to embed, and a dated audit record to file. Free, in your browser, no account and nothing uploaded.</p>
+<p class="lede"><strong>EU AI Act Article 50 label maker.</strong> Find out if your AI content or chatbot needs a label, and what it should say. “Hakikat” is Malay for “truth” or “reality”.</p>
+<p class="lede">Answer up to five short questions about a piece of content and get the disclosure wording to publish, a machine-readable marking to embed, and a dated audit record to file. Free, in your browser, no account and nothing uploaded.</p>
 </div></header>
 
 <main>
@@ -167,13 +170,24 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px}
 </div>
 </div>
 <div id="extraMedia" hidden>
-<label>4 · Media only: does it look like a real person, place or event (a deepfake)?</label>
+<label>4 · Media only: does it look like a real person, object, place or event, and could people think it is genuine (a deepfake)?</label>
 <div class="options" data-q="deepfake">
 <button class="opt" data-v="yes" aria-pressed="false">Yes</button>
 <button class="opt" data-v="no" aria-pressed="true">No — clearly synthetic / illustrative</button>
 </div>
+<div id="extraArt" hidden>
+<label>5 · Is it evidently artistic, creative, satirical or fictional?</label>
+<div class="options" data-q="art">
+<button class="opt" data-v="yes" aria-pressed="false">Yes</button>
+<button class="opt" data-v="no" aria-pressed="true">No</button>
 </div>
-<p class="small" style="margin-top:16px">Artistic, fictional or satirical works have lighter duties under Art. 50(4) — disclosure is limited to the existence of the generated content, in a way that doesn't hamper display of the work. The helper flags this rather than forcing a banner.</p>
+</div>
+</div>
+<label for="itemName">For your record: title or link of the content (optional)</label>
+<input class="field" id="itemName" type="text" autocomplete="off" maxlength="200">
+<label for="decidedBy">For your record: who decided (optional)</label>
+<input class="field" id="decidedBy" type="text" autocomplete="off" maxlength="100">
+<p class="small" style="margin-top:16px">A deployer uses an AI system in its work. A provider builds one, or has one built, and offers it under its own name.</p>
 </div>
 
 <div class="card" aria-live="polite">
@@ -207,7 +221,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px}
 <h2>The user flow, end to end</h2>
 <p style="max-width:700px">Up to five questions, three possible outcomes. No account, no upload, under a minute.</p>
 <div class="flow">
-<div class="fbox start"><b>START</b> — User opens the helper (web page, extension, or WordPress panel) with a draft or published item</div><div class="arrow">↓</div>
+<div class="fbox start"><b>START</b> — User opens the helper with a draft or published item</div><div class="arrow">↓</div>
 <div class="fbox decision"><b>Was AI used</b> to generate or materially assist this content?</div><div class="arrow">↓</div>
 <div class="branch">
 <div class="fbox end-ok"><b>No AI → No label needed</b><br><span class="small">Still save the audit record — it proves you checked.</span></div>
@@ -215,7 +229,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px}
 </div><div class="arrow">↓</div>
 <div class="fbox decision"><b>Type-specific test</b><br><span class="small">Text: public interest? human review + editorial responsibility?<br>Media: does it resemble a real person/place/event?<br>Chatbot: would a user realise it's AI?</span></div><div class="arrow">↓</div>
 <div class="branch">
-<div class="fbox end-must"><b>DISCLOSE</b><br><span class="small">Visible label + machine-readable marking + audit record</span></div>
+<div class="fbox end-must"><b>DISCLOSE</b><br><span class="small">Visible label if you publish it, machine-readable marking if you built the AI, and an audit record either way</span></div>
 <div class="fbox end-ok"><b>EXCEPTION APPLIES</b><br><span class="small">e.g. reviewed public-interest text under editorial responsibility — no label required, audit record still saved with the reasoning</span></div>
 </div><div class="arrow">↓</div>
 <div class="fbox start"><b>DONE</b> — Copy the label, paste the marking, download the record. Optional next step offered once: a human readiness review.</div>
@@ -236,13 +250,13 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px}
 <div class="card" style="padding:6px 20px;overflow-x:auto">
 <table>
 <tr><th>Duty</th><th>Who</th><th>What the helper generates</th></tr>
-<tr><td><b>Art. 50(1)</b> — AI interaction</td><td>Deployer of a chatbot / AI system people interact with</td><td>Notice that the user is interacting with AI — unless that is already obvious from the circumstances.</td></tr>
-<tr><td><b>Art. 50(2)</b> — Machine-readable marking</td><td>Provider of a generative AI system</td><td>Marking snippet so outputs are detectable as artificially generated or manipulated, in a machine-readable format.</td></tr>
-<tr><td><b>Art. 50(4)</b> — Deepfakes</td><td>Deployer generating / manipulating image, audio or video resembling real people, places or events</td><td>Disclosure label, timed for first exposure; lighter existence-only wording for artistic / fictional / satirical work.</td></tr>
+<tr><td><b>Art. 50(1)</b> — AI interaction</td><td>Provider of a chatbot or other AI system people interact with</td><td>Notice that the user is interacting with AI, unless that is already obvious. A business that only uses the chatbot is told to check that the notice is shown.</td></tr>
+<tr><td><b>Art. 50(2)</b> — Machine-readable marking</td><td>Provider of a generative AI system</td><td>A starter marking snippet for a web page. A provider's own system needs marking that is effective, interoperable, robust and reliable as far as technically feasible.</td></tr>
+<tr><td><b>Art. 50(4)</b> — Deepfakes</td><td>Deployer generating / manipulating image, audio or video that resembles real people, objects, places or events and could pass as genuine</td><td>Disclosure label, timed for first exposure; lighter existence-only wording for artistic / fictional / satirical work.</td></tr>
 <tr><td><b>Art. 50(4), 2nd part</b> — Public-interest text</td><td>Deployer publishing AI-generated text informing the public</td><td>Disclosure label — or, where human review + editorial responsibility applies, a documented exception record. (Art. 50(5) then governs timing: information must be clear and distinguishable at first exposure.)</td></tr>
 </table>
 </div>
-<p class="small">Duties as summarised in the research report from <a href="https://artificialintelligenceact.eu/article/50/">artificialintelligenceact.eu</a>. Emotion-recognition and biometric-categorisation disclosures under Art. 50 are out of scope for this helper — that's a separate, higher-risk workflow and a natural paid-consultancy conversation, not a free tool.</p>
+<p class="small">Duties taken from <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng">Article 50 of the AI Act on EUR-Lex</a>, text of 27 July 2026. Emotion-recognition and biometric-categorisation disclosures under Art. 50 are out of scope for this helper — that's a separate, higher-risk workflow and a natural paid-consultancy conversation, not a free tool.</p>
 </div></section>
 
 <section style="background:var(--surface);border-block:1px solid var(--line)"><div class="wrap">
@@ -255,7 +269,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px}
 
 <footer><div class="wrap">
   <nav class="foot-nav small" aria-label="Page"><a href="#top" class="to-top-link">Back to top</a><a href="../">AI Benar Advisory home</a></nav>
-<p class="small">Article 50 duties and dates checked 21 November 2026; laws and guidance change, so every engagement starts by confirming the current position. This helper gives general guidance, not legal advice. AI Benar Advisory is a compliance and governance consultancy, not a law firm. <a href="../">AI Benar Advisory</a> · <a href="../#contact">Book a free 20-minute call</a></p>
+<p class="small">Article 50 dates checked 21 November 2026, and duties rechecked against the Act on 24 December 2026; laws and guidance change, so every engagement starts by confirming the current position. This helper gives general guidance, not legal advice. AI Benar Advisory is a compliance and governance consultancy, not a law firm. <a href="../">AI Benar Advisory</a> · <a href="../#contact">Book a free 20-minute call</a></p>
 <p class="small">© 2026 Suhaimi Zainal Shah, trading as AI Benar Advisory, London.</p>
 </div></footer>
 <a href="#top" class="to-top" id="toTop" aria-label="Back to top" title="Back to top" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
@@ -267,7 +281,7 @@ document.querySelectorAll('a[href="#top"]').forEach(function(a){a.addEventListen
 <div class="toast" id="toast">Copied</div>
 
 <script>
-var state={type:'text',role:'deployer',ai:'assisted',pubint:'yes',review:'yes',deepfake:'no'};
+var state={type:'text',role:'deployer',ai:'assisted',pubint:'yes',review:'yes',deepfake:'no',art:'no'};
 var presets={
  news:{type:'text',role:'deployer',ai:'assisted',pubint:'yes',review:'yes',deepfake:'no'},
  agency:{type:'image',role:'deployer',ai:'generated',pubint:'yes',review:'yes',deepfake:'no'},
@@ -281,29 +295,38 @@ function syncUI(){
   });
   document.getElementById('extraText').hidden = state.type!=='text';
   document.getElementById('extraMedia').hidden = !(state.type==='image'||state.type==='video');
+  document.getElementById('extraArt').hidden = state.deepfake!=='yes';
   render();
 }
+/* Who owes what, from Article 50 of Regulation (EU) 2024/1689:
+   50(1) telling people they are talking to AI: the PROVIDER. 50(2) machine-readable marking: the PROVIDER.
+   50(4) deepfakes and public-interest text: the DEPLOYER. 50(5) timing and accessibility: both. */
+function mediaWord(){ return state.type==='image' ? 'image' : state.type==='video' ? 'video or audio' : 'text'; }
+function marking(){
+  /* schema.org terms for the IPTC digital source types: wholly made by AI, or a mix */
+  var kind=state.ai==='generated' ? 'TrainedAlgorithmicMediaDigitalSource' : 'CompositeWithTrainedAlgorithmicMediaDigitalSource';
+  return '<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","digitalSourceType":"https://schema.org/'+kind+'"}</'+'script>';
+}
 function decide(){
-  var now=new Date().toISOString().slice(0,10);
-  var r={level:'none',title:'',body:'',label:'',code:''};
-  if(state.ai==='none'){
-    r={level:'none',title:'No label required — but keep the record',body:'You have recorded that no AI was involved. Article 50 labelling duties are not triggered. The audit record below is your evidence that the question was asked and answered.',label:'No label to publish.',code:'<!-- No Article 50 marking required: no AI involvement recorded on '+now+' -->'};
-  } else if(state.type==='chatbot'){
-    r={level:'must',title:'Disclose the AI interaction — Art. 50(1)',body:'People interacting with an AI system must be informed they are doing so, unless it is obvious from the context. A chat widget is rarely obvious enough — disclose at the start of the interaction.',label:'You are chatting with an AI assistant. A human can take over at any time — just ask.',code:'<div role="note" data-ai-disclosure="article-50-1">You are interacting with an AI system.</div>'};
-  } else if(state.role==='provider'){
-    r={level:'must',title:'Mark the output — Art. 50(2)',body:'Providers of generative AI systems must ensure outputs are marked in a machine-readable format, detectable as artificially generated or manipulated. The visible label helps users; the embedded marking is the legal duty.',label:'This content was generated by AI.',code:'<meta name="ai-generated" content="true">\n<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","isBasedOn":"AI-generated output","aiDisclosure":"Article 50(2) machine-readable marking","dateCreated":"'+now+'"}</'+'script>'};
-  } else if((state.type==='image'||state.type==='video') && state.deepfake==='yes'){
-    r={level:'must',title:'Disclose the deepfake — Art. 50(4)',body:'This content resembles a real person, place or event but was artificially generated or manipulated. Disclosure is mandatory and should reach the audience at first exposure — before or as the content plays or appears, not buried in credits.',label: state.type==='video' ? 'This video features an AI-generated person. The words spoken were not said by a real customer.' : 'This image was artificially generated and does not depict a real person or event.',code:'<figure data-ai-disclosure="article-50-4-deepfake">\n  <!-- Visible caption carries the same disclosure -->\n  <figcaption>AI-generated — not a real person or event.</figcaption>\n</figure>'};
-  } else if(state.type==='text' && state.pubint==='yes' && state.review==='yes' && state.ai!=='none'){
-    r={level:'none',title:'Exception applies — Art. 50(4), documented',body:'AI-generated text on matters of public interest normally must be disclosed — unless it has undergone human review and a person holds editorial responsibility. You recorded both, so no label is legally required. The audit record below documents the exception; many publishers still add the optional note for reader trust.',label:'Optional good-practice note: This article was drafted with AI assistance and reviewed and edited by [named editor], who takes editorial responsibility for it.',code:'<!-- Article 50(4) exception recorded '+now+': human review + editorial responsibility. Optional transparency note published. -->'};
-  } else if(state.type==='text' && state.pubint==='yes'){
-    r={level:'must',title:'Disclose the AI text — Art. 50(4)',body:'This is AI-generated or AI-assisted text published to inform the public on a matter of public interest, without the human-review / editorial-responsibility exception. Disclosure is required.',label:'This article was generated with the assistance of AI and was not subject to full human editorial review.',code:'<p data-ai-disclosure="article-50-4-text">This text was generated with AI assistance.</p>'};
-  } else if(state.type==='image'||state.type==='video'){
-    r={level:'should',title:'Label it — Art. 50(2)/(4) good practice',body:'This AI-generated media does not purport to be a real person, place or event, so the deepfake duty is not triggered in its strict form. A clear label is still the safe, trust-building default — and if you are the provider, machine-readable marking under Art. 50(2) applies to the output itself.',label: state.type==='image' ? 'Image created with AI.' : 'This media was created with AI.',code:'<meta name="ai-generated" content="true">\n<!-- IPTC DigitalSourceType: trainedAlgorithmicMedia -->'};
-  } else {
-    r={level:'should',title:'Label recommended',body:'This AI-assisted content falls outside the strict public-interest text duty, but a short transparency note is low-cost, matches the direction of the rules, and protects you if the content is republished in a public-interest context.',label:'Created with AI assistance.',code:'<p data-ai-disclosure="voluntary">Created with AI assistance.</p>'};
+  var now=new Date().toISOString().slice(0,10), word=mediaWord();
+  if(state.ai==='none')
+    return {level:'none',title:'No label required. Keep the record',body:'You have recorded that no AI was involved, so Article 50 does not ask for a label. The audit record below shows that the question was asked and answered.',label:'No label to publish.',code:'<!-- No Article 50 marking required: no AI involvement recorded on '+now+' -->'};
+  if(state.type==='chatbot'){
+    var chat={label:'You are chatting with an AI assistant.',code:'<div role="note" data-ai-disclosure="article-50-1">You are interacting with an AI system.</div>'};
+    if(state.role==='provider') return Object.assign(chat,{level:'must',title:'Tell people it is AI: Art. 50(1), your duty as provider',body:'Your system must be designed so that people know they are interacting with AI, at the latest when the conversation starts, unless that is obvious from the context. What it writes may also need machine-readable marking under Art. 50(2). Choose "Text" above to see that duty.'});
+    return Object.assign(chat,{level:'should',title:'Check the AI notice is there: Art. 50(1)',body:'This duty falls on the provider who built the chatbot, not on a business that only uses it. Ask your supplier how the notice is shown, and switch it on. If the chatbot does not show one, add the label below. If you had it built and offer it under your own name, you may be the provider: choose "Provider" above.'});
   }
-  return r;
+  if(state.role==='provider')
+    return {level:'must',title:'Mark the output: Art. 50(2), your duty as provider',body:'Your system must mark what it generates in a machine-readable way, so it can be detected as AI-made. There is an exception where the AI only assists with standard editing, or does not substantially change what the user put in. The snippet below labels one web page. It is a starting point, not a full marking system, and does not show compliance by itself.',label:'This '+word+' was '+(state.ai==='generated'?'generated by AI.':'made with the help of AI.'),code:marking()};
+  if(state.type!=='text' && state.deepfake==='yes')
+    return state.art==='yes'
+      ? {level:'must',title:'Disclose the deepfake, with a lighter label: Art. 50(4)',body:'For work that is evidently artistic, creative, satirical or fictional, you still disclose that AI-generated or altered content is there, but in a way that does not spoil the display or enjoyment of the work. An opening card, caption or programme note may do.',label:'This work contains AI-generated or AI-altered content.',code:marking()}
+      : {level:'must',title:'Disclose the deepfake: Art. 50(4), your duty as deployer',body:'This content looks like a real person, object, place or event, and could be taken as genuine. You must say it was generated or altered by AI, clearly, at the latest when people first see or hear it. For audio, say it aloud. The marking below is good practice. The marking duty itself is the provider\'s.',label:'This '+word+' was generated or altered by AI. It is not a genuine recording or picture of a real person, place or event.',code:marking()};
+  if(state.type==='text' && state.pubint==='yes' && state.review==='yes')
+    return {level:'none',title:'Exception applies: Art. 50(4), documented',body:'AI text that informs the public on matters of public interest must normally be disclosed, unless a person has reviewed it and a person or organisation holds editorial responsibility. You recorded both, so no label is required. The audit record below documents the exception. Many publishers still add the optional note for reader trust.',label:'Optional good-practice note: This article was drafted with AI assistance and reviewed and edited by [named editor], who takes editorial responsibility for it.',code:'<!-- Article 50(4) exception recorded '+now+': human review and editorial responsibility. -->'};
+  if(state.type==='text' && state.pubint==='yes')
+    return {level:'must',title:'Disclose the AI text: Art. 50(4), your duty as deployer',body:'This text was generated or altered by AI, informs the public on a matter of public interest, and does not have both human review and editorial responsibility. You must say so, clearly, at the latest when people first see it. The marking below is good practice. The marking duty itself is the provider\'s.',label:'This text was generated or altered by AI.',code:marking()};
+  return {level:'should',title:'Label recommended, not required',body:(state.type==='text' ? 'This text is outside the public-interest duty in Art. 50(4).' : 'This content is not a deepfake, so the disclosure duty in Art. 50(4) does not apply.')+' A short note is still a cheap way to keep trust, and helps if the content is reused elsewhere.',label:(state.ai==='generated'?'Created with AI.':'Created with AI assistance.'),code:marking()};
 }
 function render(){
   var r=decide();
@@ -313,7 +336,13 @@ function render(){
   document.getElementById('verdictBody').textContent=r.body;
   document.getElementById('labelOut').textContent=r.label;
   document.getElementById('codeOut').textContent=r.code;
-  var audit='ARTICLE 50 LABELLING RECORD\nDate: '+new Date().toISOString()+'\nContent type: '+state.type+'\nRole: '+state.role+'\nAI involvement: '+state.ai+'\nPublic interest (text): '+state.pubint+'\nHuman review + editorial responsibility: '+state.review+'\nDeepfake (resembles real person/place/event): '+state.deepfake+'\nDecision: '+r.title+'\nLabel issued: '+r.label+'\nNote: General guidance only, not legal advice. Record generated locally in the browser.';
+  /* Only questions that were asked go in the record, so it never shows an answer nobody gave. */
+  var asked=['Content type: '+state.type,'Role: '+state.role,'AI involvement: '+state.ai];
+  if(state.type==='text') asked.push('Public interest: '+state.pubint,'Human review + editorial responsibility: '+state.review);
+  if(state.type==='image'||state.type==='video') asked.push('Deepfake (could pass as a real person, object, place or event): '+state.deepfake);
+  if((state.type==='image'||state.type==='video')&&state.deepfake==='yes') asked.push('Evidently artistic, creative, satirical or fictional: '+state.art);
+  var item=document.getElementById('itemName').value.trim(), by=document.getElementById('decidedBy').value.trim();
+  var audit='ARTICLE 50 LABELLING RECORD\nDate: '+new Date().toISOString()+'\nContent: '+(item||'not given')+'\nDecided by: '+(by||'not given')+'\n'+asked.join('\n')+'\nDecision: '+r.title+'\nLabel issued: '+r.label+'\nNote: General guidance only, not legal advice. Record generated locally in the browser.';
   document.getElementById('auditOut').textContent=audit;
   box._audit=audit; box._label=r.label; box._code=r.code;
 }
@@ -324,8 +353,9 @@ document.querySelectorAll('.options').forEach(function(g){
   });
 });
 document.querySelectorAll('.preset').forEach(function(p){
-  p.addEventListener('click',function(){ state=Object.assign({},presets[p.getAttribute('data-preset')]); syncUI(); document.getElementById('demo').scrollIntoView({behavior:'smooth'}); });
+  p.addEventListener('click',function(){ state=Object.assign({art:'no'},presets[p.getAttribute('data-preset')]); syncUI(); document.getElementById('demo').scrollIntoView({behavior:'smooth'}); });
 });
+['itemName','decidedBy'].forEach(function(id){ document.getElementById(id).addEventListener('change',render); });
 function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(function(){t.classList.remove('show')},1600); }
 function copyText(txt,msg){
   if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){toast(msg)}); }
