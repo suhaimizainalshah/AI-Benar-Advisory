@@ -23,6 +23,7 @@
 <script>/* Apply a saved theme choice before first paint; otherwise the system setting decides. Same key as aibenar.dev, so the choice carries across both sites. */
 try{var t=localStorage.getItem("aibenar-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/star-line.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,13 +35,14 @@ try{var t=localStorage.getItem("aibenar-theme");if(t==="dark"||t==="light")docum
     <nav aria-label="Main">
       <button class="menu" aria-expanded="false" aria-controls="nav-list">Menu</button>
       <ul id="nav-list">
-        <li><a href="#services">Services</a></li>
         <li><a href="#deadlines">Deadlines</a></li>
-        <li><a href="#tools">Free tools</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#tools">Tools</a></li>
         <li><a href="#about">About</a></li>
+        <li class="nav-divider" aria-hidden="true"></li>
         <li><a href="crosswalk.html">Crosswalk</a></li>
         <li><a href="/blog/">Blog</a></li>
-        <li><a class="btn small" href="#contact" data-track="nav_contact">Book a call</a></li>
+        <li><a class="btn small" href="#contact" data-track="nav_contact">Contact</a></li>
       </ul>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
@@ -312,6 +314,7 @@ try{var t=localStorage.getItem("aibenar-theme");if(t==="dark"||t==="light")docum
 </div>
 
 <script src="app.js" defer></script>
+<script src="assets/star-line.js" defer></script>
 <script>/* Theme toggle and mobile menu: the choice is stored under the same key as aibenar.dev. */
 (function () {
   var root = document.documentElement, mq = window.matchMedia("(prefers-color-scheme: dark)");
