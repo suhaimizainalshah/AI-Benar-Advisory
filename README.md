@@ -62,7 +62,7 @@ After any change:
 4. Check that no text reads “undefined” and that the email link fills in the answers.
 
 ## Navigation
-Both pages have a header that stays at the top while scrolling (on AI Hakikat it includes a **Home** link), a **Back to top** button that appears in the bottom-right corner after about one screen of scrolling, and **Back to top** and home links in the footer. The button moves keyboard focus back to the top and respects reduced-motion settings.
+Both pages have a header that stays at the top while scrolling (on AI Hak it includes a **Home** link), a **Back to top** button that appears in the bottom-right corner after about one screen of scrolling, and **Back to top** and home links in the footer. The button moves keyboard focus back to the top and respects reduced-motion settings.
 
 ## Privacy
 No cookies. Anonymous visit counts only, and none when the browser sends Do Not Track or Global Privacy Control. Nothing chosen in the quiz leaves the browser, except what a visitor chooses to send by email.
