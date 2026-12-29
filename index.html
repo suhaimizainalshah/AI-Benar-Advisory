@@ -302,6 +302,7 @@ try{var t=localStorage.getItem("aibenar-theme");if(t==="dark"||t==="light")docum
   </details>
   <p class="wrap foot-links"><a href="#top" class="to-top-link">Back to top</a> · <a href="/">AI Benar home</a> · <a href="/blog/">Blog</a> · <a href="/sitemap/">Site map</a> · <a href="trust.html">Trust and security</a> · <a href="crosswalk.html">AI Act crosswalk (beta)</a></p>
 </footer>
+<button class="to-top to-bottom" id="toBottom" type="button" aria-label="Jump to bottom" title="Jump to bottom" style="bottom:calc(max(16px, env(safe-area-inset-bottom, 0px) + 16px) + 56px)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
 <a href="#top" class="to-top" id="toTop" aria-label="Back to top" title="Back to top" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 
 <div class="stats" id="stats" role="dialog" aria-modal="true" aria-labelledby="stats-title" hidden>
@@ -334,5 +335,5 @@ try{var t=localStorage.getItem("aibenar-theme");if(t==="dark"||t==="light")docum
 <script>/* Anonymous visit counting with GoatCounter: no cookies, no personal data, and nothing at all if the browser sends Do Not Track or Global Privacy Control. */
 (function () { if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl || !/^https?:$/.test(location.protocol)) return;
   var s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.setAttribute('data-goatcounter', 'https://suhaimizs.goatcounter.com/count'); document.head.appendChild(s); })();</script>
-</body>
+<script>document.getElementById("toBottom")?.addEventListener("click",()=>scrollTo({top:document.documentElement.scrollHeight,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));</script></body>
 </html>

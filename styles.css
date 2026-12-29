@@ -388,3 +388,9 @@ details.bits-egg { margin-top: .9rem; border-top: 0; border-bottom: 0; }
 .bits-egg summary::after { top: .2rem; font-size: 1.2rem; }
 .bits-egg p { padding: .3rem 0 .6rem; font-size: .92rem; }
 .bits-egg code { font-size: .85rem; word-break: break-all; color: var(--ledger); }
+
+/* Visible jump buttons in both themes: explicit colours, never inherited dark-on-dark. */
+.to-top,.to-bottom{background:#ffffff!important;color:#10231c!important;border:2px solid #10231c!important;opacity:1!important;visibility:visible}
+.to-top svg,.to-bottom svg{stroke:currentColor}
+html[data-theme="dark"] .to-top,html[data-theme="dark"] .to-bottom,[data-theme="dark"] .to-top,[data-theme="dark"] .to-bottom{background:#f4fbf7!important;color:#10231c!important;border-color:#7cc4a8!important}
+.to-top:hover,.to-bottom:hover{background:#dff3e8!important;color:#071711!important}
