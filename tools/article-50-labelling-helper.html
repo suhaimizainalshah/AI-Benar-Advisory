@@ -114,6 +114,12 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px}
 @media (prefers-color-scheme: dark){.opt[aria-pressed="true"],.btn,.rec,.step::before,.to-top:hover{color:#06201b}.rec a{color:#06201b}}
 #extraText,#extraMedia,#extraArt{margin-top:16px}
 .field{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid var(--muted);border-radius:10px;background:var(--surface);color:inherit;font:inherit}
+
+/* Visible jump buttons in both themes: explicit colours, never inherited dark-on-dark. */
+.to-top,.trk-nav{background:#ffffff!important;color:#10231c!important;border:2px solid #10231c!important;opacity:1!important;visibility:visible}
+.to-top svg,.trk-nav svg{stroke:currentColor}
+html[data-theme="dark"] .to-top,html[data-theme="dark"] .trk-nav,[data-theme="dark"] .to-top,[data-theme="dark"] .trk-nav{background:#f4fbf7!important;color:#10231c!important;border-color:#7cc4a8!important}
+.to-top:hover,.trk-nav:hover{background:#dff3e8!important;color:#071711!important}
 </style>
 </head>
 <body id="top">
